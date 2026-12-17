@@ -71,9 +71,13 @@ Next milestone: v0.2 — Basic game systems.
 - [x] Show a clear "You Win!" message when a player touches Finish.
 - [x] Ensure the message is shown to the player who completed the course.
 - [x] Prevent repeated touch events from creating duplicate messages.
-- [ ] Verify the victory message appears and disappears in Roblox Studio.
+- [x] Verify the victory message appears and disappears in Roblox Studio.
 
-Simple on-screen instructions will follow as a separate update.
+#### v0.2.3 — Player instructions: NEXT
+- Add a short on-screen instruction at the beginning of the course.
+- Explain the objective and warn about the red hazard floor.
+- Keep the instruction readable without covering the gameplay.
+- Verify it remains visible after respawn.
 
 Planning complete. The first map generator is prepared in:
 Roblox/ServerScriptService/FirstMapBuilder.server.lua
