@@ -59,7 +59,15 @@ The user reports that every v0.1 acceptance-checklist item passed in Roblox Stud
 - [x] The finish trigger detects the player.
 - [x] The full route can be completed in a normal Studio play test.
 
-Next milestone: v0.2 — Basic game systems (checkpoint, respawn at latest checkpoint, finish feedback, and simple on-screen instructions).
+Next milestone: v0.2 — Basic game systems.
+
+#### v0.2.1 — First checkpoint: READY FOR STUDIO TEST
+- Add Checkpoint 1 after the narrow beam.
+- Set newly joining players to the original start spawn.
+- When a player touches Checkpoint 1, update their RespawnLocation.
+- Test that dying after the checkpoint respawns the player there.
+
+After checkpoint verification, add finish feedback and simple on-screen instructions as separate small updates.
 
 Planning complete. The first map generator is prepared in:
 Roblox/ServerScriptService/FirstMapBuilder.server.lua
