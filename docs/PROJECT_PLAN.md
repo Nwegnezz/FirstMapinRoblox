@@ -67,11 +67,11 @@ Next milestone: v0.2 — Basic game systems.
 - [x] When a player touches Checkpoint 1, update their RespawnLocation.
 - [x] Verify that dying after the checkpoint respawns the player there.
 
-#### v0.2.2 — Finish feedback: NEXT
-- Show a clear "You Win!" message when a player touches Finish.
-- Ensure the message is shown to the player who completed the course.
-- Prevent repeated touch events from creating duplicate messages.
-- Test completion in Roblox Studio.
+#### v0.2.2 — Finish feedback: READY FOR STUDIO TEST
+- [x] Show a clear "You Win!" message when a player touches Finish.
+- [x] Ensure the message is shown to the player who completed the course.
+- [x] Prevent repeated touch events from creating duplicate messages.
+- [ ] Verify the victory message appears and disappears in Roblox Studio.
 
 Simple on-screen instructions will follow as a separate update.
 
