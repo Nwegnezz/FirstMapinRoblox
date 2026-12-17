@@ -61,13 +61,19 @@ The user reports that every v0.1 acceptance-checklist item passed in Roblox Stud
 
 Next milestone: v0.2 — Basic game systems.
 
-#### v0.2.1 — First checkpoint: READY FOR STUDIO TEST
-- Add Checkpoint 1 after the narrow beam.
-- Set newly joining players to the original start spawn.
-- When a player touches Checkpoint 1, update their RespawnLocation.
-- Test that dying after the checkpoint respawns the player there.
+#### v0.2.1 — First checkpoint: VERIFIED
+- [x] Add Checkpoint 1 after the narrow beam.
+- [x] Set newly joining players to the original start spawn.
+- [x] When a player touches Checkpoint 1, update their RespawnLocation.
+- [x] Verify that dying after the checkpoint respawns the player there.
 
-After checkpoint verification, add finish feedback and simple on-screen instructions as separate small updates.
+#### v0.2.2 — Finish feedback: NEXT
+- Show a clear "You Win!" message when a player touches Finish.
+- Ensure the message is shown to the player who completed the course.
+- Prevent repeated touch events from creating duplicate messages.
+- Test completion in Roblox Studio.
+
+Simple on-screen instructions will follow as a separate update.
 
 Planning complete. The first map generator is prepared in:
 Roblox/ServerScriptService/FirstMapBuilder.server.lua
