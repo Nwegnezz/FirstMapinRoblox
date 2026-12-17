@@ -43,13 +43,24 @@ For every milestone:
 5. Save a working version to GitHub.
 
 ## Version 0.1 acceptance checklist
-- [ ] Player spawns on the start platform.
-- [ ] All platforms are anchored and reachable.
-- [ ] Falling onto the hazard floor resets the character.
-- [ ] The finish trigger detects the player.
-- [ ] The full route can be completed in a normal Studio play test.
+- [x] Player spawns on the start platform.
+- [x] All platforms are anchored and reachable.
+- [x] Falling onto the hazard floor resets the character.
+- [x] The finish trigger detects the player.
+- [x] The full route can be completed in a normal Studio play test.
 
 ## Current status
+
+### v0.1 — Playable layout: VERIFIED
+The user reports that every v0.1 acceptance-checklist item passed in Roblox Studio:
+- [x] Player spawns on the start platform.
+- [x] All platforms are anchored and reachable.
+- [x] Falling onto the hazard floor resets the character.
+- [x] The finish trigger detects the player.
+- [x] The full route can be completed in a normal Studio play test.
+
+Next milestone: v0.2 — Basic game systems (checkpoint, respawn at latest checkpoint, finish feedback, and simple on-screen instructions).
+
 Planning complete. The first map generator is prepared in:
 Roblox/ServerScriptService/FirstMapBuilder.server.lua
 
