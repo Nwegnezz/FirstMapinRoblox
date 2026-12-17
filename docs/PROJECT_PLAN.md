@@ -73,11 +73,12 @@ Next milestone: v0.2 — Basic game systems.
 - [x] Prevent repeated touch events from creating duplicate messages.
 - [x] Verify the victory message appears and disappears in Roblox Studio.
 
-#### v0.2.3 — Player instructions: NEXT
-- Add a short on-screen instruction at the beginning of the course.
-- Explain the objective and warn about the red hazard floor.
-- Keep the instruction readable without covering the gameplay.
-- Verify it remains visible after respawn.
+#### v0.2.3 — Player instructions: READY FOR STUDIO TEST
+- [x] Add a short on-screen instruction for each player.
+- [x] Explain the objective and warn about the red hazard floor.
+- [x] Keep the instruction near the top of the screen.
+- [x] Keep the UI across respawns with ResetOnSpawn=false.
+- [ ] Verify visibility and readability on desktop and, if possible, mobile.
 
 Planning complete. The first map generator is prepared in:
 Roblox/ServerScriptService/FirstMapBuilder.server.lua
