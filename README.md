@@ -21,7 +21,7 @@ Our first Roblox game project: a small beginner-friendly Obby, built one tested 
 
 - The generator is intended for a **new Baseplate place**. It hides and disables the default Baseplate so players cannot bypass the course.
 - It only deletes and rebuilds its own `Workspace.FirstMapinRoblox_Generated` folder when rerun.
-- The current version includes one midpoint checkpoint, verified in Roblox Studio. The finish-completion UI is implemented and ready for Studio testing. Saved data, coins, and moving obstacles are not included yet.
+- The current version includes one midpoint checkpoint, verified in Roblox Studio. The finish-completion UI has been tested successfully in Roblox Studio. A short player-instruction UI is the next feature. Saved data, coins, and moving obstacles are not included yet.
 - Test in Studio before publishing. If the map does not appear, inspect the **Output** window and share any red error text.
 
 ## Development workflow
