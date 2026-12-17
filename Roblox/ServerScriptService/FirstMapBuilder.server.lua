@@ -224,7 +224,41 @@ finishPad.Touched:Connect(function(hit)
 	if player and not player:GetAttribute("FinishedFirstMap") then
 		player:SetAttribute("FinishedFirstMap", true)
 		print(player.Name .. " completed FirstMapinRoblox!")
+
+		-- Create a simple victory message for the player who finished.
+		local playerGui = player:FindFirstChildOfClass("PlayerGui")
+		if playerGui and not playerGui:FindFirstChild("FirstMapFinishGui") then
+			local finishGui = Instance.new("ScreenGui")
+			finishGui.Name = "FirstMapFinishGui"
+			finishGui.ResetOnSpawn = false
+			finishGui.DisplayOrder = 10
+			finishGui.Parent = playerGui
+
+			local message = Instance.new("TextLabel")
+			message.Name = "VictoryMessage"
+			message.AnchorPoint = Vector2.new(0.5, 0)
+			message.Position = UDim2.new(0.5, 0, 0.12, 0)
+			message.Size = UDim2.new(0.7, 0, 0, 90)
+			message.BackgroundColor3 = Color3.fromRGB(25, 35, 45)
+			message.BackgroundTransparency = 0.12
+			message.BorderSizePixel = 0
+			message.Text = "YOU WIN!\nYou completed FirstMapinRoblox!"
+			message.TextColor3 = Color3.fromRGB(150, 255, 170)
+			message.TextScaled = true
+			message.Font = Enum.Font.GothamBold
+			message.Parent = finishGui
+
+			local corner = Instance.new("UICorner")
+			corner.CornerRadius = UDim.new(0, 14)
+			corner.Parent = message
+
+			task.delay(5, function()
+				if finishGui.Parent then
+					finishGui:Destroy()
+				end
+			end)
+		end
 	end
 end)
 
-print("FirstMapinRoblox v0.2 generated successfully.")
+print("FirstMapinRoblox v0.2.2 generated successfully.")
