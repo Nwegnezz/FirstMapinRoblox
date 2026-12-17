@@ -78,7 +78,7 @@ local function createInstructionGui(player)
 	instruction.BackgroundColor3 = Color3.fromRGB(25, 35, 45)
 	instruction.BackgroundTransparency = 0.18
 	instruction.BorderSizePixel = 0
-	instruction.Text = "ไปให้ถึง FINISH สีเขียว!\\nระวังพื้นสีแดง — ตกแล้วตัวละครจะตาย"
+	instruction.Text = "ไปให้ถึง FINISH สีเขียว!\nระวังพื้นสีแดง — ตกแล้วตัวละครจะตาย"
 	instruction.TextColor3 = Color3.fromRGB(255, 255, 255)
 	instruction.TextScaled = true
 	instruction.TextWrapped = true
