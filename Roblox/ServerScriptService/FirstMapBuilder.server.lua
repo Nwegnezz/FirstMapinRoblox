@@ -73,6 +73,16 @@ spawn.Color = Color3.fromRGB(90, 220, 120)
 spawn.Material = Enum.Material.Neon
 spawn.Parent = courseFolder
 
+-- Keep every new player at the beginning, even though the map has a checkpoint SpawnLocation.
+local function setInitialSpawn(player)
+	player.RespawnLocation = spawn
+end
+
+Players.PlayerAdded:Connect(setInitialSpawn)
+for _, player in ipairs(Players:GetPlayers()) do
+	setInitialSpawn(player)
+end
+
 -- OBSTACLE 1: easy stepping stones.
 local stonePositions = {
 	Vector3.new(15, BASE_Y, 0),
@@ -96,6 +106,37 @@ makePart(
 	Vector3.new(43, BASE_Y, 0),
 	beamColor
 )
+
+-- CHECKPOINT 1: a safe respawn point after the beam.
+local checkpointSpawn = Instance.new("SpawnLocation")
+checkpointSpawn.Name = "Checkpoint1"
+checkpointSpawn.Size = Vector3.new(8, 1, 8)
+checkpointSpawn.Position = Vector3.new(52, BASE_Y, 0)
+checkpointSpawn.Anchored = true
+checkpointSpawn.Neutral = true
+checkpointSpawn.Duration = 0
+checkpointSpawn.Color = Color3.fromRGB(255, 215, 90)
+checkpointSpawn.Material = Enum.Material.Neon
+checkpointSpawn.Parent = courseFolder
+
+checkpointSpawn.Touched:Connect(function(hit)
+	local character = hit:FindFirstAncestorOfClass("Model")
+	if not character then
+		return
+	end
+
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if not humanoid or humanoid.Health <= 0 then
+		return
+	end
+
+	local player = Players:GetPlayerFromCharacter(character)
+	if player and player.RespawnLocation ~= checkpointSpawn then
+		player.RespawnLocation = checkpointSpawn
+		player:SetAttribute("ReachedFirstCheckpoint", true)
+		print(player.Name .. " reached Checkpoint 1!")
+	end
+end)
 
 -- OBSTACLE 3: three wide, gently rising platforms.
 local jumpPositions = {
@@ -186,4 +227,4 @@ finishPad.Touched:Connect(function(hit)
 	end
 end)
 
-print("FirstMapinRoblox v0.1 generated successfully.")
+print("FirstMapinRoblox v0.2 generated successfully.")
