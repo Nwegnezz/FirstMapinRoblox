@@ -54,6 +54,55 @@ local hazardColor = Color3.fromRGB(230, 65, 65)
 local startColor = Color3.fromRGB(80, 120, 180)
 local finishColor = Color3.fromRGB(70, 190, 100)
 
+-- PLAYER INSTRUCTIONS: a small objective reminder shown to each player.
+-- ResetOnSpawn=false keeps the instruction visible after respawning.
+local function createInstructionGui(player)
+	local playerGui = player:WaitForChild("PlayerGui")
+
+	local existingGui = playerGui:FindFirstChild("FirstMapInstructionsGui")
+	if existingGui then
+		existingGui:Destroy()
+	end
+
+	local screenGui = Instance.new("ScreenGui")
+	screenGui.Name = "FirstMapInstructionsGui"
+	screenGui.ResetOnSpawn = false
+	screenGui.DisplayOrder = 5
+	screenGui.Parent = playerGui
+
+	local instruction = Instance.new("TextLabel")
+	instruction.Name = "ObjectiveText"
+	instruction.AnchorPoint = Vector2.new(0.5, 0)
+	instruction.Position = UDim2.new(0.5, 0, 0.025, 0)
+	instruction.Size = UDim2.new(0.86, 0, 0, 64)
+	instruction.BackgroundColor3 = Color3.fromRGB(25, 35, 45)
+	instruction.BackgroundTransparency = 0.18
+	instruction.BorderSizePixel = 0
+	instruction.Text = "ไปให้ถึง FINISH สีเขียว!\\nระวังพื้นสีแดง — ตกแล้วตัวละครจะตาย"
+	instruction.TextColor3 = Color3.fromRGB(255, 255, 255)
+	instruction.TextScaled = true
+	instruction.TextWrapped = true
+	instruction.Font = Enum.Font.GothamBold
+	instruction.Parent = screenGui
+
+	local textConstraint = Instance.new("UITextSizeConstraint")
+	textConstraint.MinTextSize = 13
+	textConstraint.MaxTextSize = 20
+	textConstraint.Parent = instruction
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 12)
+	corner.Parent = instruction
+end
+
+Players.PlayerAdded:Connect(function(player)
+	task.spawn(createInstructionGui, player)
+end)
+
+for _, player in ipairs(Players:GetPlayers()) do
+	task.spawn(createInstructionGui, player)
+end
+
 -- START: broad platform and player spawn.
 makePart(
 	"StartPlatform",
@@ -261,4 +310,4 @@ finishPad.Touched:Connect(function(hit)
 	end
 end)
 
-print("FirstMapinRoblox v0.2.2 generated successfully.")
+print("FirstMapinRoblox v0.2.3 generated successfully.")
